@@ -6,6 +6,8 @@ type Layer = {id:number; name:string; visible:boolean; opacity:number; fill:numb
 type Preset = {name:string; w:number; h:number; group:string};
 const presets:Preset[]=[
  {name:'YouTube Thumbnail',w:1280,h:720,group:'Social'},{name:'Instagram Post',w:1080,h:1080,group:'Social'},{name:'Instagram Story',w:1080,h:1920,group:'Social'},{name:'Facebook Cover',w:1640,h:624,group:'Social'},{name:'TikTok Cover',w:1080,h:1920,group:'Social'},{name:'Twitch Banner',w:1200,h:480,group:'Gaming'},{name:'Discord Banner',w:960,h:540,group:'Gaming'},{name:'Wallpaper HD',w:1920,h:1080,group:'Screen'},{name:'Desktop 4K',w:3840,h:2160,group:'Screen'},{name:'A4 Portrait',w:2480,h:3508,group:'Print'},{name:'A4 Landscape',w:3508,h:2480,group:'Print'},{name:'Custom Canvas',w:1200,h:800,group:'Custom'}];
+function rgbToHsl(r:number,g:number,b:number):[number,number,number]{r/=255;g/=255;b/=255;const max=Math.max(r,g,b),min=Math.min(r,g,b);let h=0,ss=0;const l=(max+min)/2;if(max!==min){const d=max-min;ss=l>.5?d/(2-max-min):d/(max+min);switch(max){case r:h=(g-b)/d+(g<b?6:0);break;case g:h=(b-r)/d+2;break;default:h=(r-g)/d+4;}h/=6;}return[h,ss,l];}
+function hslToRgb(h:number,s:number,l:number):[number,number,number]{const hue=(p:number,q:number,t:number)=>{if(t<0)t++;if(t>1)t--;if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p;};if(!s)return[l*255,l*255,l*255];const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q;return[hue(p,q,h+1/3)*255,hue(p,q,h)*255,hue(p,q,h-1/3)*255];}
 let nextId=2;
 export default function App(){
  const [screen,setScreen]=useState<'home'|'editor'>('home');
